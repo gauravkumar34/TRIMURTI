@@ -1,0 +1,204 @@
+<!-- Page Banner -->
+<div class="page-banner">
+  <div class="container">
+    <div class="page-banner-content">
+      <h1>Contact Us</h1>
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span class="separator">/</span>
+        <span>Contact</span>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- Map Section -->
+<div class="map-wrapper">
+  <iframe
+    height="500"
+    width="100%"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57550.37649352323!2d85.03083304463154!3d25.641492988349913!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6b203508c9829ba2!2sTRIMURTI+K.B.RAJ+%26+GROUPS!5e0!3m2!1sen!2sin!4v1516091312592"
+    style="border:0;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+  <div class="map-overlay-card">
+    <div class="map-card-icon">
+      <i class="fas fa-map-marker-alt"></i>
+    </div>
+    <div class="map-card-info">
+      <h5>Find Us Here</h5>
+      <p>Gavtal, Akhara Road, Tarkariya Bazar<br>Danapur Nizamat, Patna, Bihar</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section section-gap">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Contact Info -->
+      <div class="col-lg-4">
+        <div class="section-title text-left">
+          <h4>Get In Touch</h4>
+          <h2>We'd Love to Hear From You</h2>
+        </div>
+        <p class="contact-intro">
+          Reach out to us for any queries about our properties, services, or to schedule a site visit.
+          Our team is ready to assist you.
+        </p>
+
+        @if (contactInfo) {
+          <div class="contact-info-cards">
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="info-card-content">
+                <h5>Our Office</h5>
+                <p>{{ contactInfo.address }}</p>
+                <p class="text-muted-sm">{{ contactInfo.city }}</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="info-card-content">
+                <h5>Call Us</h5>
+                @for (phone of contactInfo.phones; track phone) {
+                  <p><a [href]="'tel:' + phone">{{ phone }}</a></p>
+                }
+                <p class="text-muted-sm">{{ contactInfo.hours }}</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="info-card-content">
+                <h5>Email Us</h5>
+                @for (email of contactInfo.emails; track email) {
+                  <p><a [href]="'mailto:' + email">{{ email }}</a></p>
+                }
+                <p class="text-muted-sm">Send us your query anytime!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-connect">
+            <h6 class="social-title">Connect With Us</h6>
+            <div class="social-row">
+              <a href="https://www.facebook.com/trimurti011/" target="_blank" class="social-chip facebook">
+                <i class="fab fa-facebook-f"></i> Facebook
+              </a>
+              <a href="https://instagram.com/trimurticonstruction2021" target="_blank" class="social-chip instagram">
+                <i class="fab fa-instagram"></i> Instagram
+              </a>
+              <a href="https://youtube.com/channel/UCxp8wj-H5hH6bRYXlw0Jgjw" target="_blank" class="social-chip youtube">
+                <i class="fab fa-youtube"></i> YouTube
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-8">
+        <div class="contact-form-wrapper">
+          <div class="form-header">
+            <h3>Send Us a Message</h3>
+            <p>Fill out the form and our team will get back to you within 24 hours.</p>
+          </div>
+
+          <!-- Success/Error Messages -->
+          @if (submitSuccess) {
+            <div class="alert-custom success">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Thank You!</strong>
+                <p>Your message has been sent successfully. We'll contact you soon.</p>
+              </div>
+            </div>
+          }
+
+          @if (submitError) {
+            <div class="alert-custom error">
+              <i class="fas fa-exclamation-circle"></i>
+              <div>
+                <strong>Oops!</strong>
+                <p>Something went wrong. Please try again or call us directly.</p>
+              </div>
+            </div>
+          }
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
+            <div class="row g-3">
+              <!-- Name -->
+              <div class="col-md-6">
+                <div class="form-field" [class.error]="f['name'].invalid && f['name'].touched">
+                  <label for="name">Full Name <span class="required">*</span></label>
+                  <input type="text" id="name" formControlName="name" placeholder="Your full name" />
+                  @if (f['name'].invalid && f['name'].touched) {
+                    <span class="field-error">Please enter your name (min 2 characters)</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <div class="form-field" [class.error]="f['email'].invalid && f['email'].touched">
+                  <label for="email">Email Address <span class="required">*</span></label>
+                  <input type="email" id="email" formControlName="email" placeholder="your@email.com" />
+                  @if (f['email'].invalid && f['email'].touched) {
+                    <span class="field-error">Please enter a valid email address</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-12">
+                <div class="form-field" [class.error]="f['phone'].invalid && f['phone'].touched">
+                  <label for="phone">Phone Number <span class="required">*</span></label>
+                  <input type="tel" id="phone" formControlName="phone" placeholder="+91 XXXXX XXXXX" />
+                  @if (f['phone'].invalid && f['phone'].touched) {
+                    <span class="field-error">Please enter a valid phone number</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="col-md-12">
+                <div class="form-field" [class.error]="f['message'].invalid && f['message'].touched">
+                  <label for="message">Your Message <span class="required">*</span></label>
+                  <textarea id="message" formControlName="message" rows="5" placeholder="Tell us about your requirements..."></textarea>
+                  @if (f['message'].invalid && f['message'].touched) {
+                    <span class="field-error">Please enter your message (min 10 characters)</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="col-12">
+                <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+                  @if (isSubmitting) {
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Sending...</span>
+                  } @else {
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Send Message</span>
+                  }
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

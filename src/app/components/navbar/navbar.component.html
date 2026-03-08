@@ -1,0 +1,52 @@
+<header class="navbar-wrapper" [class.scrolled]="isScrolled">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand" routerLink="/" (click)="closeMenu()">
+        <div class="brand-logo">
+          <!-- <div class="logo-icon">
+          </div> -->
+          <div class="logo-text">
+            <span ><img src="assets/logo.jpg" alt="" style="
+                  border-radius: 7px !important;
+                  background: whitesmoke !important;
+                  height: 70px !important;
+              "></span>
+            <!-- <span class="logo-main">TRIMURTI</span>
+            <span class="logo-sub">K.B.RAJ & GROUPS</span> -->
+          </div>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler-custom" (click)="toggleMenu()" [class.open]="isMenuOpen" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="navbar-collapse" [class.show]="isMenuOpen">
+        <ul class="navbar-nav">
+          @for (link of navLinks; track link.path) {
+            <li class="nav-item">
+              <a class="nav-link"
+                 [routerLink]="link.path"
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{ exact: link.exact }"
+                 (click)="closeMenu()">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+        <div class="nav-cta">
+          <a routerLink="/contact" class="btn-nav-cta" (click)="closeMenu()">
+            <i class="fas fa-phone-alt"></i>
+            <span>Get Quote</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

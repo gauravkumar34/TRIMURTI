@@ -1,0 +1,96 @@
+<!-- Page Banner -->
+<div class="page-banner">
+  <div class="container">
+    <div class="page-banner-content">
+      <h1>About Us</h1>
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span class="separator">/</span>
+        <span>About Us</span>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery Carousel -->
+<section class="gallery-carousel-section">
+  <div class="carousel-track">
+    @for (img of profileImages; track img.alt) {
+      <div class="carousel-item-wrapper">
+        <img [src]="img.src" [alt]="img.alt" />
+      </div>
+    }
+    <!-- Duplicate for seamless loop -->
+    @for (img of profileImages; track img.alt + '_dup') {
+      <div class="carousel-item-wrapper">
+        <img [src]="img.src" [alt]="img.alt" />
+      </div>
+    }
+  </div>
+</section>
+
+<!-- About Sections -->
+@for (section of sections; track section.title; let i = $index) {
+  <section class="about-section-row" [class.alt-bg]="i % 2 !== 0">
+    <div class="container">
+      <div class="row align-items-center g-5" [class.flex-row-reverse]="section.reverse">
+        <div class="col-lg-6">
+          <div class="about-img-container">
+            <img [src]="section.image" [alt]="section.imgAlt" class="about-row-img" />
+            <div class="img-number">{{ (i + 1) < 10 ? '0' + (i + 1) : '' + (i + 1) }}</div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-text-content">
+            <div class="section-label">{{ section.title }}</div>
+            <h2 class="about-heading">{{ section.heading }}</h2>
+            <div class="divider-gold"></div>
+            <p class="about-paragraph">{{ section.text }}</p>
+            @if (i === 0) {
+              <div class="founder-highlight">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <div>
+                  <p class="founder-quote">Our foundations are built on trust, dedication, and the dream of every family we serve.</p>
+                  <strong class="founder-sig">— Late Baijnath Prasad, Founder</strong>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- Values Section -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-title text-center">
+      <h4>Our Core Values</h4>
+      <h2>What Drives Us Every Day</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="value-card">
+          <i class="fas fa-balance-scale value-icon"></i>
+          <h4>Integrity</h4>
+          <p>Our thoughts and actions are based on morals rather than personal gains. Every transaction is transparent and fair.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="value-card featured">
+          <i class="fas fa-gem value-icon"></i>
+          <h4>Quality</h4>
+          <p>We use premium materials and follow strict quality standards to ensure every home we build is built to last.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="value-card">
+          <i class="fas fa-users value-icon"></i>
+          <h4>Community</h4>
+          <p>We believe in building communities, not just homes. Our townships foster togetherness, growth, and a sense of belonging.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

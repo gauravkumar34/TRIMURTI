@@ -1,0 +1,117 @@
+<footer class="footer-area">
+  <!-- Top Footer -->
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Brand Column -->
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="logo-hex">T</div>
+              <div>
+                <div class="footer-logo-main">TRIMURTI</div>
+                <div class="footer-logo-sub">K.B.RAJ & GROUPS</div>
+              </div>
+            </div>
+            <p class="footer-tagline">
+              House &amp; Land Dealer, Township Developer &amp; Builder — serving Bihar with trust and excellence since 1986.
+            </p>
+            <div class="footer-social">
+              @for (social of socialLinks; track social.url) {
+                <a [href]="social.url" target="_blank" [title]="social.label" class="social-btn">
+                  <i [class]="social.icon"></i>
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-widget">
+            <h5 class="widget-title">Quick Links</h5>
+            <ul class="footer-links">
+              @for (link of quickLinks; track link.path) {
+                <li>
+                  <a [routerLink]="link.path">
+                    <i class="fas fa-chevron-right"></i>
+                    {{ link.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <h5 class="widget-title">Our Services</h5>
+            <ul class="footer-links">
+              @for (service of services; track service) {
+                <li>
+                  <a routerLink="/services">
+                    <i class="fas fa-chevron-right"></i>
+                    {{ service }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <h5 class="widget-title">Get In Touch</h5>
+            <div class="footer-contact-list">
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Gavtal, Akhara Road, Tarkariya Bazar, Danapur Nizamat, Patna, Bihar, India</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                  <a href="tel:+919308567719">+91 9308567719</a><br>
+                  <a href="tel:+916204755190">+91 6204755190</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <a href="mailto:info@trimurtikbraj.com">info&#64;trimurtikbraj.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <span>Mon – Sat: 9:00 AM – 8:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="copyright">
+            &copy; {{ currentYear }} <strong>Trimurti K.B.Raj</strong>. All rights reserved.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="footer-bottom-links">
+            <a routerLink="/about">About</a>
+            <span class="sep">|</span>
+            <a routerLink="/contact">Contact</a>
+            <span class="sep">|</span>
+            <a href="/privacy.html" target="_blank">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
